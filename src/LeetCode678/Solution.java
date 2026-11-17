@@ -54,13 +54,46 @@ package LeetCode678;
  */
 class Solution {
     public boolean checkValidString(String s) {
-        // TODO
-        return false;
+        /**
+         The idea of solving is to consider that '*' as left or right or empty
+         If you come across '(' increment 'leftMin' & 'leftMax'
+         If you come across ')' decrement 'leftMin' & 'leftMax'
+         if you come across '*' decrement 'leftMin' & increment 'leftMax'
+         If leftMax < 0, it cannot ve recovered and it is not valid
+         If leftMin < 0, it can be recovered by considering '*' as '('
+         Finally if leftMin == 0 the string is valid.
+         */
+        int leftMin=0, leftMax=0;
+        for (int i=0; i<s.length(); i++) {
+            char ch = s.charAt(i);
+            if (ch == '(') {
+                leftMin++;
+                leftMax++;
+            } else if (ch == ')') {
+                leftMin--;
+                leftMax--;
+            } else {
+                leftMin--;
+                leftMax++;
+            }
+
+            if (leftMax < 0) {
+                return false;
+            }
+
+            if (leftMin < 0) {
+                leftMin = 0;
+            }
+        }
+        return leftMin == 0;
     }
 
     public static void main(String[] args) {
         Solution sol = new Solution();
-        // TODO: add sample calls for Valid Parenthesis String
-        // Signature: public boolean checkValidString(String s) {
-        }
+        System.out.println(sol.checkValidString("()") ? "PASS" : "FAIL");
+        System.out.println(sol.checkValidString("(*)") ? "PASS" : "FAIL");
+        System.out.println(sol.checkValidString("(*))") ? "PASS" : "FAIL");
+        System.out.println(!sol.checkValidString("())") ? "PASS" : "FAIL");
+        System.out.println(!sol.checkValidString("(") ? "PASS" : "FAIL");
+    }
 }
