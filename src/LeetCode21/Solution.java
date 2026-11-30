@@ -53,16 +53,23 @@ class Solution {
         Solution sol = new Solution();
         // TODO: add sample calls for Merge Two Sorted Lists
         // Signature: public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
-        }
+    }
 }
-
-
 
 // Definition for singly-linked list.
 class ListNode {
     int val;
     ListNode next;
-    ListNode() {}
-    ListNode(int val) { this.val = val; }
-    ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+
+    ListNode() {
+    }
+
+    ListNode(int val) {
+        this.val = val;
+    }
+
+    ListNode(int val, ListNode next) {
+        this.val = val;
+        this.next = next;
+    }
 }

@@ -1,64 +1,101 @@
 package LeetCode206;
 
 /**
- * NeetCode #35 | LeetCode 206: Reverse Linked List
- * Pattern: Linked List | Difficulty: Easy
+ * NeetCode #35 | LeetCode 206: Reverse Linked List Pattern: Linked List | Difficulty: Easy
  *
- * Approach hint:
- * Iterative: prev/curr/next pointers. Or recursive reverse of rest then link.
+ * <p>Approach hint: Iterative: prev/curr/next pointers. Or recursive reverse of rest then link.
  *
- * Similar problems:
- *   - Reverse Linked List II (LC 92)
- *   - Palindrome Linked List (LC 234)
+ * <p>Similar problems: - Reverse Linked List II (LC 92) - Palindrome Linked List (LC 234)
  *
- * Problem:
- * Given the head of a singly linked list, reverse the list, and return the reversed list.
+ * <p>Problem: Given the head of a singly linked list, reverse the list, and return the reversed
+ * list.
  *
- * Example 1:
+ * <p>Example 1:
  *
- * Input: head = [1,2,3,4,5]
- * Output: [5,4,3,2,1]
+ * <p>Input: head = [1,2,3,4,5] Output: [5,4,3,2,1]
  *
- * Example 2:
+ * <p>Example 2:
  *
- * Input: head = [1,2]
- * Output: [2,1]
+ * <p>Input: head = [1,2] Output: [2,1]
  *
- * Example 3:
+ * <p>Example 3:
  *
- * Input: head = []
- * Output: []
+ * <p>Input: head = [] Output: []
  *
- * Constraints:
+ * <p>Constraints:
  *
- * - The number of nodes in the list is the range [0, 5000].
+ * <p>- The number of nodes in the list is the range [0, 5000].
  *
- * - -5000 <= Node.val <= 5000
+ * <p>- -5000 <= Node.val <= 5000
  *
- * Follow up: A linked list can be reversed either iteratively or recursively. Could you implement both?
+ * <p>Follow up: A linked list can be reversed either iteratively or recursively. Could you
+ * implement both?
  *
- * Link: https://leetcode.com/problems/reverse-linked-list/
+ * <p>Link: https://leetcode.com/problems/reverse-linked-list/
  */
 class Solution {
-    public ListNode reverseList(ListNode head) {
-        // TODO
-        return null;
+  public static void main(String[] args) {
+    Solution sol = new Solution();
+    ListNode head = new ListNode(1);
+    ListNode curr = head;
+    ListNode next = new ListNode(2);
+    curr.next = next;
+    curr = next;
+    next = new ListNode(3);
+    curr.next = next;
+    curr = next;
+    next = new ListNode(4);
+    curr.next = next;
+    curr = next;
+    next = new ListNode(5);
+    curr.next = next;
+    curr = next;
+    sol.printList(head);
+    ListNode newHead = sol.reverseList(head);
+    sol.printList(newHead);
+  }
+
+  public void printList(ListNode head) {
+    ListNode curr = head;
+    System.out.println();
+    while (curr != null) {
+      System.out.print(curr.val);
+      if (curr.next != null) {
+        System.out.print("->");
+      }
+      curr = curr.next;
     }
+    System.out.println();
+  }
 
-    public static void main(String[] args) {
-        Solution sol = new Solution();
-        // TODO: add sample calls for Reverse Linked List
-        // Signature: public ListNode reverseList(ListNode head) {
-        }
-}
+  public ListNode reverseList(ListNode head) {
+    if (head == null || head.next == null) {
+      return head;
+    }
+    ListNode prev = null;
+    ListNode curr = head;
+    while (curr != null) {
+      ListNode next = curr.next;
+      curr.next = prev;
+      prev = curr;
+      curr = next;
+    }
+    return prev;
+  }
 
-
-
-// Definition for singly-linked list.
-class ListNode {
+  private static class ListNode {
     int val;
     ListNode next;
+
     ListNode() {}
-    ListNode(int val) { this.val = val; }
-    ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+
+    public ListNode(int val) {
+      this.val = val;
+    }
+
+    public ListNode(int val, ListNode next) {
+      this.val = val;
+      this.next = next;
+    }
+  }
 }

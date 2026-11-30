@@ -43,13 +43,36 @@ package LeetCode11;
  */
 class Solution {
     public int maxArea(int[] height) {
-        // TODO
-        return 0;
+        /**
+        1. Use two pointers i=0, j=n-1
+        2. While (i<j) loop through
+        3. if heigh[i] < height[j] calculate the area and i++
+        4. if heigh[i] > height[j] calculate the area and j--
+         */
+        int maxArea = 0;
+        int i = 0, j = height.length - 1;
+        while (i < j) {
+            maxArea = Math.max(maxArea, (j - i) * Math.min(height[i], height[j]));
+            if (height[i] <= height[j]) {
+                i++;
+            } else {
+                j--;
+            }
+        }
+        return maxArea;
     }
 
     public static void main(String[] args) {
         Solution sol = new Solution();
-        // TODO: add sample calls for Container With Most Water
-        // Signature: public int maxArea(int[] height) {
-        }
+        int[] height = { 1, 8, 6, 2, 5, 4, 8, 3, 7 };
+        System.out.println(sol.maxArea(height) == 49 ? "Test passed" : "Test failed");
+        int[] height2 = { 1, 1 };
+        System.out.println(sol.maxArea(height2) == 1 ? "Test passed" : "Test failed");
+        int[] height3 = { 1, 2, 1 };
+        System.out.println(sol.maxArea(height3) == 2 ? "Test passed" : "Test failed");
+        int[] height4 = { 1, 2, 4, 3 };
+        System.out.println(sol.maxArea(height4) == 4 ? "Test passed" : "Test failed");
+        int[] height5 = { 1, 2, 4, 3, 5 };
+        System.out.println(sol.maxArea(height5) == 9 ? "Test passed" : "Test failed");
+    }
 }
