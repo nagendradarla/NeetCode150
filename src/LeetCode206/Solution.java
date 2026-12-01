@@ -36,23 +36,112 @@ package LeetCode206;
 class Solution {
   public static void main(String[] args) {
     Solution sol = new Solution();
-    ListNode head = new ListNode(1);
-    ListNode curr = head;
-    ListNode next = new ListNode(2);
-    curr.next = next;
-    curr = next;
-    next = new ListNode(3);
-    curr.next = next;
-    curr = next;
-    next = new ListNode(4);
-    curr.next = next;
-    curr = next;
-    next = new ListNode(5);
-    curr.next = next;
-    curr = next;
-    sol.printList(head);
+    int[] passed = {0};
+    int[] total = {0};
+
+    // LeetCode examples
+    check(sol, "Example 1: odd length", new int[] {1, 2, 3, 4, 5}, passed, total);
+    check(sol, "Example 2: two nodes", new int[] {1, 2}, passed, total);
+    check(sol, "Example 3: empty list", new int[] {}, passed, total);
+
+    // Edge cases
+    check(sol, "Single node", new int[] {7}, passed, total);
+    check(sol, "Even length", new int[] {1, 2, 3, 4}, passed, total);
+    check(sol, "Three nodes", new int[] {10, 20, 30}, passed, total);
+    check(sol, "All duplicates", new int[] {4, 4, 4, 4}, passed, total);
+    check(sol, "Palindrome", new int[] {1, 2, 3, 2, 1}, passed, total);
+    check(sol, "Negatives and zero", new int[] {-3, 0, -1, 2}, passed, total);
+    check(sol, "Value bounds", new int[] {-5000, 5000, 0}, passed, total);
+    check(sol, "Already descending", new int[] {5, 4, 3, 2, 1}, passed, total);
+
+    // Max-size list (5000 nodes)
+    int[] large = new int[5000];
+    for (int i = 0; i < large.length; i++) {
+      large[i] = i - 2500;
+    }
+    check(sol, "Large list (5000 nodes)", large, passed, total);
+
+    // Reversing twice restores the original list
+    total[0]++;
+    int[] original = {1, 2, 3, 4, 5, 6};
+    int[] roundTrip = toArray(sol.reverseList(sol.reverseList(build(original))));
+    if (java.util.Arrays.equals(original, roundTrip)) {
+      passed[0]++;
+      System.out.println("PASS  Double reverse restores original");
+    } else {
+      System.out.println(
+          "FAIL  Double reverse restores original: expected "
+              + java.util.Arrays.toString(original)
+              + " got "
+              + java.util.Arrays.toString(roundTrip));
+    }
+
+    // Nodes are reused in place: old head becomes the tail and new head is old tail
+    total[0]++;
+    ListNode head = build(new int[] {1, 2, 3});
+    ListNode oldTail = head.next.next;
     ListNode newHead = sol.reverseList(head);
-    sol.printList(newHead);
+    if (newHead == oldTail && head.next == null) {
+      passed[0]++;
+      System.out.println("PASS  In-place reversal (node identity, old head's next is null)");
+    } else {
+      System.out.println("FAIL  In-place reversal (node identity, old head's next is null)");
+    }
+
+    // Visual demo
+    ListNode demo = build(new int[] {1, 2, 3, 4, 5});
+    sol.printList(demo);
+    sol.printList(sol.reverseList(demo));
+
+    System.out.println("\n" + passed[0] + "/" + total[0] + " tests passed");
+  }
+
+  private static void check(
+      Solution sol, String name, int[] input, int[] passed, int[] total) {
+    total[0]++;
+    int[] expected = new int[input.length];
+    for (int i = 0; i < input.length; i++) {
+      expected[i] = input[input.length - 1 - i];
+    }
+    int[] actual = toArray(sol.reverseList(build(input)));
+    if (java.util.Arrays.equals(expected, actual)) {
+      passed[0]++;
+      System.out.println("PASS  " + name);
+    } else {
+      System.out.println(
+          "FAIL  "
+              + name
+              + ": expected "
+              + summarize(expected)
+              + " got "
+              + summarize(actual));
+    }
+  }
+
+  private static ListNode build(int[] values) {
+    ListNode dummy = new ListNode();
+    ListNode tail = dummy;
+    for (int v : values) {
+      tail.next = new ListNode(v);
+      tail = tail.next;
+    }
+    return dummy.next;
+  }
+
+  /** Converts a list to an array; stops after 10,000 nodes to guard against accidental cycles. */
+  private static int[] toArray(ListNode head) {
+    java.util.List<Integer> vals = new java.util.ArrayList<>();
+    for (ListNode n = head; n != null && vals.size() <= 10_000; n = n.next) {
+      vals.add(n.val);
+    }
+    return vals.stream().mapToInt(Integer::intValue).toArray();
+  }
+
+  private static String summarize(int[] arr) {
+    if (arr.length <= 20) {
+      return java.util.Arrays.toString(arr);
+    }
+    return "[" + arr[0] + ", " + arr[1] + ", ... , " + arr[arr.length - 1] + "] (len " + arr.length + ")";
   }
 
   public void printList(ListNode head) {
