@@ -47,26 +47,6 @@ import java.util.List;
  * Link: https://leetcode.com/problems/merge-intervals/
  */
 class Solution {
-    public int[][] merge(int[][] intervals) {
-        Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));
-        List<int[]> res = new ArrayList<int[]>();
-        for (int[] interval : intervals) {
-            if (res.isEmpty() || res.get(res.size() - 1)[1] < interval[0]) {
-                res.add(interval);
-            } else {
-                int[] last = res.get(res.size() - 1);
-                last[1] = Math.max(last[1], interval[1]);
-            }
-        }
-        /*int[][] result = new int[res.size()][2];
-        int i=0;
-        for (int[] intvl : res) {
-            result[i++] = intvl;
-        }
-        return result;*/
-        return res.toArray(new int[res.size()][]);
-    }
-
     public static void main(String[] args) {
         runTestCase(new int[][] { { 1, 3 }, { 2, 6 }, { 8, 10 }, { 15, 18 } },
                 new int[][] { { 1, 6 }, { 8, 10 }, { 15, 18 } });
@@ -82,4 +62,20 @@ class Solution {
                 + " | Expected: " + Arrays.deepToString(expected)
                 + " | " + (pass ? "PASS" : "FAIL"));
     }
+
+	public int[][] merge(int[][] intervals) {
+		Arrays.sort(intervals, (a,b) -> Integer.compare(a[0], b[0]));
+		List<int[]> result = new ArrayList<int[]>();
+		int[] prev = intervals[0];
+		for (int i=1; i<intervals.length; i++) {
+			if (prev[1] >= intervals[i][0]) {
+				prev[1] = Math.max(prev[1], intervals[i][1]);
+			} else {
+				result.add(prev);
+				prev = intervals[i];
+			}
+		}
+		result.add(prev);
+		return result.toArray(new int[0][]);
+	}
 }
